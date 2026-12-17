@@ -1,6 +1,22 @@
-const I={b:['2019/09/bocklinorlandofurioso','Böcklin, Orlando furioso, 1901'],s:['2019/12/schnorrangelicamedoro','Schnorr von Carolsfeld, affresco a Casa Massimo, Roma'],t:['2019/12/tiepoloangelicamedorowriting','Tiepolo, Angelica incide il nome di Medoro, 1757'],a:['2019/12/doreangelicamedoro','Doré, Angelica e Medoro incidono i nomi'],f:['2019/12/dore2413','Doré, Orlando furioso sradica gli alberi'],p:['2019/12/dore2261','Doré, il mago fugge dal palazzo che crolla'],m:['2019/09/delacroixmarfisa','Delacroix, Marfisa, 1852'],l:['2020/02/dore3470','Doré, il viaggio verso la Luna'],n:['2020/02/schnorrvoncaroesfeldastolfo','Schnorr von Carolsfeld, Astolfo, Casa Massimo'],o:['2020/02/dore3513','Doré, il vecchio porta i destini al fiume Lete'],g:['2020/02/dore3460','Doré, Astolfo accolto da san Giovanni'],r:['2020/02/dore3531','Doré, tavola dal canto XXXV']};
+const I={
+    b:['2019/09/bocklinorlandofurioso','Böcklin, Orlando furioso, 1901'],
+    s:['2019/12/schnorrangelicamedoro','Schnorr von Carolsfeld, affresco a Casa Massimo, Roma'],
+    t:['2019/12/tiepoloangelicamedorowriting','Tiepolo, Angelica incide il nome di Medoro, 1757'],
+    a:['2019/12/doreangelicamedoro','Doré, Angelica e Medoro incidono i nomi'],
+    f:['2019/12/dore2413','Doré, Orlando furioso sradica gli alberi'],
+    p:['2019/12/dore2261','Doré, il mago fugge dal palazzo che crolla'],
+    m:['2019/09/delacroixmarfisa','Delacroix, Marfisa, 1852'],
+    l:['2020/02/dore3470','Doré, il viaggio verso la Luna'],
+    n:['2020/02/schnorrvoncaroesfeldastolfo','Schnorr von Carolsfeld, Astolfo, Casa Massimo'],
+    o:['2020/02/dore3513','Doré, il vecchio porta i destini al fiume Lete'],
+    g:['2020/02/dore3460','Doré, Astolfo accolto da san Giovanni'],
+    r:['2020/02/dore3531','Doré, tavola dal canto XXXV']
+};
+
 const GRUPPO=['Marco Barone','Cesar Daniel Hernandez Almonte','Mattia Accordi'];
+
 // id:[breve descrizione,titolo,testo,immagine,scelte|tipo di finale]
+
 const D={
 start:['','Scegli tu la vita di Orlando','','b',[['Comincia a giocare','uno']]],
 uno:['Parigi assediata','Il sogno','Sei Orlando, il paladino più forte di Carlo Magno. I Saraceni sono alle porte, ma tu hai sognato Angelica in pericolo. Non riesci a pensare ad altro.','p',[['Scappa di notte a cercarla','due'],['Resta: c’è una guerra','e1']]],
@@ -21,19 +37,61 @@ e5:['Finale 5 di 8','Inghiottito dal mare','Le onde sono alte e tu non ricordi n
 e6:['Finale 6 di 8','Matto per sempre','L’ampolla va in pezzi e il senno vola via. Resti a correre nudo per i campi. Astolfo ci rimane malissimo.','f','Alternativo'],
 e7:['Finale 7 di 8','Per un amico','Salvi Brandimarte, ma cadi e Gradasso trova il tuo unico punto debole, la pianta del piede. Muori sulla sabbia di Lipadusa. Almeno stavolta hai perso la testa per qualcuno che ti voleva bene.','r','Morte'],
 e8:['Finale 8 di 8','Come va in Ariosto','Vinci il duello, ma Brandimarte muore. Sei salvo, savio e libero dall’amore. La morte per te arriverà a Roncisvalle, ma quella è un’altra storia: la Chanson de Roland.','n','Il vero finale']};
-const $=x=>document.getElementById(x);let got=[];try{got=JSON.parse(localStorage.orlando||'[]')}catch(e){}
-function draw(k){const[o,t,x,g,c]=D[k],end=typeof c=='string';
- if(end&&!got.includes(k)){got.push(k);try{localStorage.orlando=JSON.stringify(got)}catch(e){}}
- const im=$('i');im.style.display='';im.onerror=()=>{im.style.display='none';$('cap').textContent='Immagine non caricata: serve internet. '+I[g][1]};
- im.src='https://eclecticlight.co/wp-content/uploads/'+I[g][0]+'.jpg?w=1200';im.alt=$('cap').textContent=I[g][1];
- const words=x.split(' '),after=.3+words.length*.045;
- const ch=end?[['Torna all’ultimo bivio','back'],['Ricomincia da capo','start']]:c;
- $('s').innerHTML=`<small>${o}</small><h1>${t}</h1>${k=='start'?`<ul><li class="lab">Sviluppato da</li>${GRUPPO.map((n,j)=>`<li style="animation-delay:${.4+j*.25}s">${n}</li>`).join('')}</ul>`:''}<p>${words.map((w,n)=>`<span style="animation-delay:${.3+n*.045}s">${w}</span>`).join(' ')}</p>${end?`<div class="stamp">${c}</div>`:''}<div class="c">${ch.map((a,n)=>`<button data-k="${a[1]}" style="animation-delay:${Math.min(after,1.8)+n*.18}s">${a[0]}</button>`).join('')}</div><div class="count">Finali scoperti: ${got.length} di 8</div>`;
- document.body.className=c=='Morte'?'death':k=='start'?'home':'';scrollTo(0,0)}
+
+const $=x=>document.getElementById(x);
+
+let got=[];
+
+try{
+    got=JSON.parse(localStorage.orlando||'[]')
+}catch(e){}
+
+function draw(k){
+    const[o,t,x,g,c]=D[k],end=typeof c=='string';
+    
+    if(end&&!got.includes(k)){
+        got.push(k);
+        try{
+            localStorage.orlando=JSON.stringify(got)
+        }catch(e){}
+        }
+    const im=$('i');
+    im.style.display='';
+    im.onerror=()=>{
+        im.style.display='none';
+        $('cap').textContent='Immagine non caricata: serve internet. '+I[g][1]
+    };
+
+    im.src='https://eclecticlight.co/wp-content/uploads/'+I[g][0]+'.jpg?w=1200';
+    im.alt=$('cap').textContent=I[g][1];
+
+    const words=x.split(' '),after=.3+words.length*.045;
+
+    const ch=end?[['Torna all’ultimo bivio','back'],['Ricomincia da capo','start']]:c;
+    
+    $('s').innerHTML=`<small>${o}</small><h1>${t}</h1>${k=='start'?`<ul><li class="lab">Sviluppato da</li>${GRUPPO.map((n,j)=>`<li style="animation-delay:${.4+j*.25}s">${n}</li>`).join('')}</ul>`:''}<p>${words.map((w,n)=>`<span style="animation-delay:${.3+n*.045}s">${w}</span>`).join(' ')}</p>${end?`<div class="stamp">${c}</div>`:''}<div class="c">${ch.map((a,n)=>`<button data-k="${a[1]}" style="animation-delay:${Math.min(after,1.8)+n*.18}s">${a[0]}</button>`).join('')}</div><div class="count">Finali scoperti: ${got.length} di 8</div>`;
+    document.body.className=c=='Morte'?'death':k=='start'?'home':'';scrollTo(0,0)
+}
+
 let cur='start',prev='start',busy=false;
-$('s').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;busy=true;const k=b.dataset.k=='back'?prev:b.dataset.k;
- const w=$('w');w.className='';void w.offsetWidth;w.className='go';
- setTimeout(()=>{if(typeof D[k][4]=='string')prev=cur;cur=k;draw(k)},500);setTimeout(()=>busy=false,1100)};
+
+$('s').onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b||busy)return;
+    busy=true;
+    const k=b.dataset.k=='back'?prev:b.dataset.k;
+    const w=$('w');
+    w.className='';
+    void w.offsetWidth;
+    w.className='go';
+    setTimeout(()=>{
+        if(typeof D[k][4]=='string')prev=cur;cur=k;draw(k)
+    },500);
+    setTimeout(()=>busy=false,1100)
+};
+
 draw('start');
+
 const cv=document.querySelector('canvas'),q=cv.getContext('2d'),P=Array.from({length:55},()=>[Math.random(),Math.random(),Math.random()*2+.5]);
+
 (function loop(){cv.width=innerWidth;cv.height=innerHeight;q.fillStyle=document.body.className=='death'?'#c0201099':'#d9a94177';for(const p of P){p[1]-=p[2]/3000;if(p[1]<0)p[1]=1;q.beginPath();q.arc(p[0]*cv.width+Math.sin(p[1]*20)*12,p[1]*cv.height,p[2],0,7);q.fill()}requestAnimationFrame(loop)})();
